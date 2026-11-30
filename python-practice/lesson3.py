@@ -61,3 +61,11 @@ numbers = [4, 10, 25]
 # Calling the function
 for n in numbers:
     print(is_even(n))
+
+# Challenge
+# Function definition
+def get_stats(numbers):
+    return sum(numbers), sum(numbers)/len(numbers), max(numbers), min(numbers)
+
+# Using the list od Salaries to call get_stats
+print(get_stats(salaries))
