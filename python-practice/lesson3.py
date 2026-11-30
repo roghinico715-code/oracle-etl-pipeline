@@ -22,3 +22,24 @@ for s in salaries:
     print(f"{s:,.2f}")
 
 # Exercise 3
+personal_info = {
+    "name":"rogh",
+    "city":"Bangalore",
+    "experience":"3.5",
+    "skills":["SQL", "Java", "PL/SQL"]
+}
+
+# print as key and value pairs
+for key, value in personal_info.items():
+    print(key, value)
+
+# Exercise 4
+# list of employess
+employees = [
+    {"name":"rogh", "dep":"IT", "salary":"50000"},
+    {"name":"inico", "dep":"admin", "salary":"28000"},
+    {"name":"ram", "dep":"IT", "salary":"55000"},
+    {"name":"ana", "dep":"finance", "salary":"20000"}
+]
+
+# names of the employees with salary > 40000
