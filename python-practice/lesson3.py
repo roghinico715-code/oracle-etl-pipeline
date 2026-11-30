@@ -43,3 +43,21 @@ employees = [
 ]
 
 # names of the employees with salary > 40000
+for emp in employees:
+    if int(emp["salary"]) > 40000:
+        print(emp["name"])
+
+# Exercise 5
+# function
+def is_even(number):
+    if number % 2 == 0:
+        return True
+    else:
+        return False
+
+# List of numbers
+numbers = [4, 10, 25]
+
+# Calling the function
+for n in numbers:
+    print(is_even(n))
