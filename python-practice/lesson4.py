@@ -49,3 +49,24 @@ with open("data/employees.json") as f:
     print(f"Number of records: {len(loaded)}")
 
 # Exercise 4
+# read CSV function
+def read_csv(path):
+    with open(path, "r", newline="") as f:
+        reader = csv.DictReader(f)
+        rows = list(reader)
+        return rows
+
+# Exception Handling
+# First test with correct file name
+try:
+    print("Test 1:")
+    print(read_csv("data/employees.csv"))
+except FileNotFoundError:
+    print("File not found, check the path")
+
+# Second test with wrong file name
+try:
+    print("Test 2:")
+    print(read_csv("data/workers.csv"))
+except FileNotFoundError:
+    print("File not found, check the path")
