@@ -1,0 +1,27 @@
+[
+  {
+    "name": "rogh",
+    "dept": "IT",
+    "salary": 50000
+  },
+  {
+    "name": "inico",
+    "dept": "admin",
+    "salary": 28000
+  },
+  {
+    "name": "ram",
+    "dept": "IT",
+    "salary": 55000
+  },
+  {
+    "name": "ana",
+    "dept": "finance",
+    "salary": 20000
+  },
+  {
+    "name": "lily",
+    "dept": "support",
+    "salary": 45000
+  }
+]

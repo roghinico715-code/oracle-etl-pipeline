@@ -31,10 +31,21 @@ for i in range(0, 5):
     if int(rows[i]["salary"]) > 40000:       # names of the employees with salary > 40000
         high = rows[i]["name"]
         print(high)
+        # Exercise 2
         # Writing the high earning employee names into a csv file
         with open("data/high_earners.csv", "a", newline="") as f:
             writer = csv.writer(f)
             writer.writerow([high])
 print(f"Total Salary: {total:,.2f}")
 
-#writing full employee info into a json file
+# Exercise 3
+# writing full employee info into a json file
+with open("data/employees.json", "w") as f:
+    json.dump(employees, f, indent=2)
+
+# Loading the data and print number of records from a json file
+with open("data/employees.json") as f:
+    loaded = json.load(f)
+    print(f"Number of records: {len(loaded)}")
+
+# Exercise 4
