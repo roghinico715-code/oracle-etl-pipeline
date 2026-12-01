@@ -14,6 +14,7 @@ employees = [
 ]
 total = 0       # to store the total salary
 high = ""       # to store the high earning employee names
+user_salary = 0 # to store the salary entered by user
 
 # Writer into CSV file with Employee info using DictWriter
 with open("data/employees.csv", "w", newline="") as f:
@@ -70,3 +71,14 @@ try:
     print(read_csv("data/workers.csv"))
 except FileNotFoundError:
     print("File not found, check the path")
+
+# Challenge
+# Get employee salary with Excepting handing
+while True:
+    try:
+        user_salary = input("Enter your Salary: ")
+        user_salary = float(user_salary)
+        print(f"User Salary: {user_salary:,.2f}")
+        break
+    except ValueError:
+        print("Please enter a valid salary!")
