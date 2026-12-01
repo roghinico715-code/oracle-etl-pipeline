@@ -2,7 +2,8 @@
 # import statments
 import csv
 
-#Employees Info
+# Variables
+# Employees Info
 employees = [
     {"name":"rogh", "dept":"IT", "salary":50000},
     {"name":"inico", "dept":"admin", "salary":28000},
@@ -10,6 +11,8 @@ employees = [
     {"name":"ana", "dept":"finance", "salary":20000},
     {"name":"lily", "dept":"support", "salary":45000}
 ]
+total = 0       # to store the total salary
+high = ""       # to store the high earning employee names
 
 # Writer into CSV file with Employee info using DictWriter
 with open("data/employees.csv", "w", newline="") as f:
@@ -22,11 +25,13 @@ with open("data/employees.csv", "r", newline="") as f:
     reader = csv.DictReader(f)
     rows = list(reader)
 
-total = 0                               # to store the total salary
-
-# names of the employees with salary > 40000
 for i in range(0, 5):
     total += int(rows[i]["salary"])          # calculating the total salary
-    if int(rows[i]["salary"]) > 40000:
-        print(rows[i]["name"])
+    if int(rows[i]["salary"]) > 40000:       # names of the employees with salary > 40000
+        high = rows[i]["name"]
+        print(high)
+        with open("data/high_earners.csv", "w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=["name"])
+            writer.writeheader()
+            writer.writerow(high)
 print(f"Total Salary: {total:,.2f}")
