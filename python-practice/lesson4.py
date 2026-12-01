@@ -1,6 +1,7 @@
 # Exercise 1
 # import statments
 import csv
+import json
 
 # Variables
 # Employees Info
@@ -30,8 +31,10 @@ for i in range(0, 5):
     if int(rows[i]["salary"]) > 40000:       # names of the employees with salary > 40000
         high = rows[i]["name"]
         print(high)
-        with open("data/high_earners.csv", "w", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=["name"])
-            writer.writeheader()
-            writer.writerow(high)
+        # Writing the high earning employee names into a csv file
+        with open("data/high_earners.csv", "a", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow([high])
 print(f"Total Salary: {total:,.2f}")
+
+#writing full employee info into a json file
